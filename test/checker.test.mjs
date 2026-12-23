@@ -6,6 +6,7 @@ import path from "node:path";
 import { validateStoreUrl, analyzeStoreSnapshot, inspectStoreHtml, formatAlertPayload } from "../src/checker.mjs";
 import { runHttpDiagnostic } from "../src/runner.mjs";
 import { buildLanding } from "../src/build-landing.mjs";
+import { runCli } from "../bin/checkout-watch-cli.js";
 
 describe("Checkout Watch — Silent Cart, Checkout & Form Monitor", () => {
   it("blocks invalid schemes and private/localhost SSRF URLs", () => {
@@ -68,9 +69,26 @@ describe("Checkout Watch — Silent Cart, Checkout & Form Monitor", () => {
       const built = buildLanding({ outDir: tmp });
       assert.ok(built.bytes > 1000);
       const html = fs.readFileSync(built.outPath, "utf8");
+      const robots = fs.readFileSync(path.join(tmp, "robots.txt"), "utf8");
+      const sitemap = fs.readFileSync(path.join(tmp, "sitemap.xml"), "utf8");
       assert.match(html, /wc-ajax=checkout/);
       assert.match(html, /\$19\/mo/);
+      assert.match(html, /rel="canonical"/);
+      assert.match(html, /property="og:title"/);
       assert.match(html, /buy\.polar\.sh\/polar_cl_p4S8EhBUNL6CvAt7fwy5JRuJvUCJdcZviPU9501dIMQ/);
+      assert.match(robots, /Sitemap: https:\/\/marketbrief247-pixel\.github\.io\/checkout-watch\/sitemap\.xml/);
+      assert.match(sitemap, /<loc>https:\/\/marketbrief247-pixel\.github\.io\/checkout-watch\/<\/loc>/);
+
+      const logs = [];
+      const cliCode = await runCli(["https://demo-store.example", "--json"], {
+        fetchImpl: mockFetch,
+        out: (line) => logs.push(line),
+        errOut: () => {}
+      });
+      assert.equal(cliCode, 1);
+      const parsed = JSON.parse(logs.join("\n"));
+      assert.equal(parsed.overallStatus, "CRITICAL");
+      assert.match(parsed.proCheckoutUrl, /polar_cl_p4S8EhBUNL6CvAt7fwy5JRuJvUCJdcZviPU9501dIMQ/);
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }

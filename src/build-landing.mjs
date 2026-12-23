@@ -17,8 +17,21 @@ function escapeHtml(str) {
 /**
  * Generate the static Checkout Watch landing & sample diagnostic page.
  */
-export function buildLanding({ outDir = path.join(PROJECT_ROOT, "docs") } = {}) {
+export function buildLanding({
+  outDir = path.join(PROJECT_ROOT, "docs"),
+  siteUrl = "https://marketbrief247-pixel.github.io/checkout-watch"
+} = {}) {
   fs.mkdirSync(outDir, { recursive: true });
+  const normalizedSiteUrl = siteUrl.replace(/\/+$/, "");
+  const generatedAt = new Date().toISOString();
+  const description = "24/7 functional monitoring for WooCommerce, Shopify, and custom storefronts. Catch broken checkout buttons, wc-ajax 500s, JS crashes, and mobile Safari layout traps that basic uptime pingers miss.";
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Checkout Watch",
+    url: `${normalizedSiteUrl}/`,
+    description
+  });
 
   const sampleFindings = [
     { sev: "CRITICAL", code: "FAILED_NETWORK_REQUEST", msg: "POST /?wc-ajax=checkout returned HTTP 500 after plugin update (homepage still returned 200 OK)." },
@@ -43,7 +56,13 @@ export function buildLanding({ outDir = path.join(PROJECT_ROOT, "docs") } = {}) 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Checkout Watch — Catch Broken Cart, Checkout &amp; Form Flows Before Customers Do</title>
-  <meta name="description" content="24/7 functional monitoring for WooCommerce, Shopify, and custom storefronts. Catch broken checkout buttons, wc-ajax 500s, JS crashes, and mobile Safari layout traps that basic uptime pingers miss." />
+  <meta name="description" content="${escapeHtml(description)}" />
+  <link rel="canonical" href="${escapeHtml(normalizedSiteUrl)}/" />
+  <meta property="og:title" content="Checkout Watch — Catch Broken Cart, Checkout &amp; Form Flows Before Customers Do" />
+  <meta property="og:description" content="${escapeHtml(description)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="${escapeHtml(normalizedSiteUrl)}/" />
+  <script type="application/ld+json">${jsonLd}</script>
   <style>
     :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --fg: #f1f5f9; --muted: #94a3b8; --accent: #10b981; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); margin: 0; padding: 36px 20px; line-height: 1.6; }
@@ -91,6 +110,12 @@ export function buildLanding({ outDir = path.join(PROJECT_ROOT, "docs") } = {}) 
     </div>
 
     <div class="card">
+      <strong>Instant CLI Check (Zero Clone)</strong>
+      <p class="sub">Run a read-only 1-shot HTTP, mixed-content, and CTA check against your authorized storefront right now:</p>
+      <code>npx github:marketbrief247-pixel/checkout-watch https://yourstore.com</code>
+    </div>
+
+    <div class="card">
       <strong>After Checkout (2-Minute Setup)</strong>
       <ol class="sub" style="margin:8px 0 0 18px;padding:0;">
         <li>Complete checkout on Polar.sh ($19/mo, cancel anytime, global VAT handled automatically).</li>
@@ -118,7 +143,11 @@ export function buildLanding({ outDir = path.join(PROJECT_ROOT, "docs") } = {}) 
 
   const outPath = path.join(outDir, "index.html");
   fs.writeFileSync(outPath, html, "utf8");
-  return { outPath, bytes: Buffer.byteLength(html, "utf8") };
+  const robotsTxt = `User-agent: *\nAllow: /\nSitemap: ${normalizedSiteUrl}/sitemap.xml\n`;
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${escapeHtml(normalizedSiteUrl)}/</loc><lastmod>${generatedAt}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n</urlset>\n`;
+  fs.writeFileSync(path.join(outDir, "robots.txt"), robotsTxt, "utf8");
+  fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemapXml, "utf8");
+  return { outPath, bytes: Buffer.byteLength(html, "utf8"), files: ["index.html", "robots.txt", "sitemap.xml"] };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

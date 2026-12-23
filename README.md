@@ -5,6 +5,13 @@
 
 Functional monitoring for **WooCommerce, Shopify, and custom storefronts** — catching silent failures (`wc-ajax=checkout` 500s, JS payment script crashes, obstructed Mobile Safari CTAs, broken contact forms) that basic `200 OK` uptime monitors miss.
 
+## Instant 1-Shot Diagnostic (Zero Clone)
+Run a safe, read-only HTTP, mixed-content, and CTA diagnostic against an owner-authorized storefront:
+
+```bash
+npx github:marketbrief247-pixel/checkout-watch https://yourstore.com
+```
+
 ## After Checkout (2-Minute Setup)
 1. Complete checkout on [Polar.sh ($19/mo)](https://buy.polar.sh/polar_cl_p4S8EhBUNL6CvAt7fwy5JRuJvUCJdcZviPU9501dIMQ) (cancel anytime).
 2. Submit your authorized storefront URL(s) and Slack/Discord webhook via [2-min onboarding](https://github.com/marketbrief247-pixel/checkout-watch/issues/new?title=Checkout+Watch+Store+Monitoring+Setup).
