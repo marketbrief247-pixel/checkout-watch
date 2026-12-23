@@ -1,0 +1,14 @@
+{
+  "name": "checkout-watch",
+  "version": "0.1.0",
+  "description": "Catch silent broken cart, checkout, and contact-form failures on WooCommerce, Shopify, and custom storefronts before customers complain.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/checker.test.mjs",
+    "build-landing": "node src/build-landing.mjs"
+  }
+}

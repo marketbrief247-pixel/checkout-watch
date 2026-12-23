@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout Watch — Catch Broken Cart, Checkout &amp; Form Flows Before Customers Do</title>
+  <meta name="description" content="24/7 functional monitoring for WooCommerce, Shopify, and custom storefronts. Catch broken checkout buttons, wc-ajax 500s, JS crashes, and mobile Safari layout traps that basic uptime pingers miss." />
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --fg: #f1f5f9; --muted: #94a3b8; --accent: #10b981; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); margin: 0; padding: 36px 20px; line-height: 1.6; }
+    main { max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; }
+    h2 { margin-top: 28px; }
+    .sub { color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin: 18px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 18px 0; }
+    .price { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+    .cta-btn { display: inline-block; background: var(--accent); color: #052e16; font-weight: 700; text-decoration: none; padding: 10px 18px; border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); }
+    code { background: rgba(148,163,184,0.16); padding: 2px 6px; border-radius: 4px; }
+    .badge { padding: 2px 7px; border-radius: 4px; font-size: 0.76rem; font-weight: 700; }
+    .crit { background: #991b1b; color: #fecaca; }
+    .high { background: #92400e; color: #fde68a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Your Store Returns <code>200 OK</code> — While Checkout Is Quietly Broken</h1>
+    <p class="sub">Basic uptime pingers miss broken Add-to-Cart buttons, <code>wc-ajax=checkout</code> 500s, JS payment crashes, and Mobile Safari overlays. Checkout Watch monitors the real buying path safely without ever completing real payments.</p>
+
+    <div class="grid">
+      <div class="card">
+        <strong>Free 1-Shot Diagnostic</strong>
+        <div class="price">$0</div>
+        <p class="sub">HTTP, form action, mixed-content, and CTA presence check for your storefront URL (owner-authorized stores only).</p>
+        <a class="cta-btn" style="background:#334155;color:#f1f5f9;" href="https://github.com/marketbrief247-pixel/checkout-watch/issues/new?title=Free+Store+Diagnostic+Request" rel="noopener noreferrer">Request Free Check</a>
+      </div>
+      <div class="card" style="border-color:var(--accent);">
+        <strong>Pro Hourly Monitoring</strong>
+        <div class="price">$19/mo</div>
+        <p class="sub">Hourly checkout &amp; cart path checks, Mobile Safari viewport validation, and instant Slack / Discord / email failure alerts (cancel anytime).</p>
+        <a class="cta-btn" href="https://buy.polar.sh/polar_cl_p4S8EhBUNL6CvAt7fwy5JRuJvUCJdcZviPU9501dIMQ" rel="noopener noreferrer">Subscribe to Pro ($19/mo)</a>
+      </div>
+      <div class="card">
+        <strong>Agency Plan (10 Stores)</strong>
+        <div class="price">$49/mo</div>
+        <p class="sub">Catch client checkout failures before angry emails arrive — plus a 1-page monthly reliability summary per store.</p>
+        <a class="cta-btn" style="background:#334155;color:#f1f5f9;" href="https://github.com/marketbrief247-pixel/checkout-watch/issues/new?title=Agency+10-Store+Monitoring+Inquiry" rel="noopener noreferrer">Inquire for Agencies</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>After Checkout (2-Minute Setup)</strong>
+      <ol class="sub" style="margin:8px 0 0 18px;padding:0;">
+        <li>Complete checkout on Polar.sh ($19/mo, cancel anytime, global VAT handled automatically).</li>
+        <li>Submit your authorized storefront URL(s) + Slack/Discord webhook via the <a style="color:#38bdf8;" href="https://github.com/marketbrief247-pixel/checkout-watch/issues/new?title=Checkout+Watch+Store+Monitoring+Setup" rel="noopener noreferrer">2-min onboarding link</a>.</li>
+        <li>Hourly checkout &amp; form health alerts go live within 24 hours.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <strong>Sample Silent Failures Caught (That UptimeRobot Misses)</strong>
+      <table>
+        <thead><tr><th>Severity</th><th>Detector</th><th>Real-World Failure Pattern</th></tr></thead>
+        <tbody><tr>
+        <td><span class="badge crit">CRITICAL</span></td>
+        <td><code>FAILED_NETWORK_REQUEST</code></td>
+        <td>POST /?wc-ajax=checkout returned HTTP 500 after plugin update (homepage still returned 200 OK).</td>
+      </tr>
+<tr>
+        <td><span class="badge crit">CRITICAL</span></td>
+        <td><code>MISSING_OR_OBSTRUCTED_CTA</code></td>
+        <td>Sticky chat widget overlapped the Mobile Safari &#39;Place Order&#39; button (390×844 viewport).</td>
+      </tr>
+<tr>
+        <td><span class="badge high">HIGH</span></td>
+        <td><code>JS_CONSOLE_ERROR</code></td>
+        <td>TypeError in payment script prevented Stripe Elements iframe from mounting.</td>
+      </tr>
+<tr>
+        <td><span class="badge high">HIGH</span></td>
+        <td><code>MIXED_CONTENT_FORM</code></td>
+        <td>HTTPS checkout page contained an insecure http:// form action URL blocked by browsers.</td>
+      </tr></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <strong>Safety First</strong>
+      <p class="sub">Checkout Watch only inspects owner-authorized storefronts and stops before payment submission. No fake orders, no card charges, and zero SSRF risk (private IPs/localhost strictly blocked).</p>
+    </div>
+  </main>
+</body>
+</html>
