@@ -81,10 +81,18 @@ export function buildLanding({
     .badge { padding: 2px 7px; border-radius: 4px; font-size: 0.76rem; font-weight: 700; }
     .crit { background: #991b1b; color: #fecaca; }
     .high { background: #92400e; color: #fde68a; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 18px; font-size: 0.9rem; }
+    .nav-links a { color: #38bdf8; text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <main>
+    <nav class="nav-links" aria-label="Resources">
+      <a href="https://github.com/marketbrief247-pixel/checkout-watch" rel="noopener noreferrer">GitHub Source (MIT)</a>
+      <a href="https://github.com/marketbrief247-pixel/checkout-watch/tree/main/wordpress-plugin" rel="noopener noreferrer">WordPress / WooCommerce Companion Plugin</a>
+      <a href="https://dev.to/marketbrief247pixel/why-http-200-uptime-monitors-miss-broken-checkouts-wc-ajaxcheckout-js-crashes-mobile-ctas-2dg9" rel="noopener noreferrer">Technical Guide (Dev.to)</a>
+    </nav>
     <h1>Your Store Returns <code>200 OK</code> — While Checkout Is Quietly Broken</h1>
     <p class="sub">Basic uptime pingers miss broken Add-to-Cart buttons, <code>wc-ajax=checkout</code> 500s, JS payment crashes, and Mobile Safari overlays. Checkout Watch monitors the real buying path safely without ever completing real payments.</p>
 
