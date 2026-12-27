@@ -32,6 +32,12 @@
     .nav-links { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 18px; font-size: 0.9rem; }
     .nav-links a { color: #38bdf8; text-decoration: none; }
     .nav-links a:hover { text-decoration: underline; }
+    pre { background: #0b1220; border: 1px solid var(--border); border-radius: 6px; padding: 12px; overflow-x: auto; font-size: 0.84rem; margin: 10px 0 0; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 10px; }
+    .calc-field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+    .calc-field input { width: 100%; box-sizing: border-box; background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 0.95rem; }
+    .calc-out { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 20px; align-items: baseline; }
+    .calc-num { font-size: 1.45rem; font-weight: 700; color: var(--accent); }
   </style>
 </head>
 <body>
@@ -66,9 +72,62 @@
     </div>
 
     <div class="card">
+      <strong>Interactive Checkout Downtime Revenue Loss Calculator</strong>
+      <p class="sub" style="margin:6px 0 0;">Estimate how much a single undetected silent checkout failure costs compared to $19/mo monitoring.</p>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="cwOrders">Daily Orders</label>
+          <input id="cwOrders" type="number" min="1" step="1" value="40" />
+        </div>
+        <div class="calc-field">
+          <label for="cwAov">Average Order Value (USD)</label>
+          <input id="cwAov" type="number" min="1" step="1" value="85" />
+        </div>
+        <div class="calc-field">
+          <label for="cwHours">Hours Undetected</label>
+          <input id="cwHours" type="number" min="1" max="168" step="1" value="6" />
+        </div>
+      </div>
+      <div class="calc-out">
+        <div><span class="sub">Est. Lost Revenue / Incident:</span> <span id="cwLost" class="calc-num">$850</span></div>
+        <div><span class="sub">Months of Pro ($19/mo) Covered:</span> <span id="cwMonths" class="calc-num">44.7</span></div>
+      </div>
+    </div>
+
+    <div class="card">
       <strong>Instant CLI Check (Zero Clone)</strong>
       <p class="sub">Run a read-only 1-shot HTTP, mixed-content, and CTA check against your authorized storefront right now:</p>
       <code>npx github:marketbrief247-pixel/checkout-watch https://yourstore.com</code>
+    </div>
+
+    <div class="card">
+      <strong>GitHub Action (Post-Deploy / Hourly Cron)</strong>
+      <p class="sub" style="margin:6px 0 0;">Run automated read-only checkout checks after every deploy or on an hourly schedule without placing real orders:</p>
+      <pre><code>name: Checkout Watch Guard
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: marketbrief247-pixel/checkout-watch@v1
+        with:
+          store-url: "https://yourstore.com"
+          paths: "/,/cart,/checkout"
+          fail-on-critical: "true"</code></pre>
+    </div>
+
+    <div class="card">
+      <strong>WordPress / WooCommerce Companion Plugin (Free Local Check)</strong>
+      <p class="sub" style="margin:6px 0 10px;">Run zero-telemetry checks directly inside WP-Admin (<strong>Tools &rarr; Checkout Watch</strong>), including WooCommerce <code>wc-ajax</code> health.</p>
+      <p style="margin:0 0 10px;"><a class="cta-btn" style="background:#334155;color:#f1f5f9;" href="https://github.com/marketbrief247-pixel/checkout-watch/raw/main/wordpress-plugin/checkout-watch-monitor-0.1.0.zip" rel="noopener noreferrer">Download Plugin ZIP (v0.1.0)</a></p>
+      <ol class="sub" style="margin:0 0 0 18px;padding:0;">
+        <li>In WordPress Admin, open <strong>Plugins &rarr; Add New &rarr; Upload Plugin</strong>.</li>
+        <li>Upload <code>checkout-watch-monitor-0.1.0.zip</code> and click <strong>Activate Plugin</strong>.</li>
+        <li>Open <strong>Tools &rarr; Checkout Watch</strong> and run the read-only diagnostic anytime.</li>
+      </ol>
     </div>
 
     <div class="card">
@@ -112,5 +171,27 @@
       <p class="sub">Checkout Watch only inspects owner-authorized storefronts and stops before payment submission. No fake orders, no card charges, and zero SSRF risk (private IPs/localhost strictly blocked).</p>
     </div>
   </main>
+  <script>
+    (function () {
+      var ordersEl = document.getElementById("cwOrders");
+      var aovEl = document.getElementById("cwAov");
+      var hoursEl = document.getElementById("cwHours");
+      var lostEl = document.getElementById("cwLost");
+      var monthsEl = document.getElementById("cwMonths");
+      function update() {
+        var orders = Math.max(0, Number(ordersEl.value) || 0);
+        var aov = Math.max(0, Number(aovEl.value) || 0);
+        var hours = Math.max(0, Number(hoursEl.value) || 0);
+        var lost = Math.round((orders / 24) * aov * hours);
+        var months = lost / 19;
+        lostEl.textContent = "$" + lost.toLocaleString("en-US");
+        monthsEl.textContent = months.toFixed(1);
+      }
+      ordersEl.addEventListener("input", update);
+      aovEl.addEventListener("input", update);
+      hoursEl.addEventListener("input", update);
+      update();
+    })();
+  </script>
 </body>
 </html>

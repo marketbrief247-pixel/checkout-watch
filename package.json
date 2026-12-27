@@ -11,7 +11,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "test": "node --test test/checker.test.mjs test/wp-plugin.test.mjs",
+    "test": "node --test test/checker.test.mjs test/wp-plugin.test.mjs test/action.test.mjs",
     "build-landing": "node src/build-landing.mjs"
   }
 }

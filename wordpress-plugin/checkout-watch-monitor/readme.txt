@@ -30,6 +30,12 @@ Standard HTTP 200 uptime monitors miss silent checkout failures that cost stores
 
 For store owners who want automated off-site hourly monitoring with Slack/Discord alerts, an optional external service (**Checkout Watch Pro**, $19/mo) is available via the documentation link.
 
+== External Services ==
+
+This plugin executes 100% locally against your own WordPress site's Home, Cart, Checkout, and `wc-ajax` URLs and sends **zero data** to any external server.
+
+The admin screen includes optional outbound links to Checkout Watch documentation (`https://marketbrief247-pixel.github.io/checkout-watch/`) and the optional paid off-site monitoring service checkout hosted via Polar.sh (`https://polar.sh/legal/terms`, `https://polar.sh/legal/privacy`). Clicking those links opens an external page in the administrator's browser; no background requests are made to external services.
+
 == Installation ==
 
 1. Upload `checkout-watch-monitor` to `/wp-content/plugins/` or install the ZIP via **Plugins → Add New → Upload Plugin**.

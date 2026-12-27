@@ -1,0 +1,34 @@
+name: 'Checkout Watch — Silent Checkout & Cart Guard'
+description: 'Catch broken cart/checkout HTTP errors, mixed-content forms, and missing CTAs on deploy or cron without placing real orders.'
+author: 'marketbrief247-pixel'
+branding:
+  icon: 'shopping-cart'
+  color: 'green'
+inputs:
+  store-url:
+    description: 'Owner-authorized https:// storefront base URL to check read-only.'
+    required: true
+  paths:
+    description: 'Comma-separated relative storefront paths to probe read-only.'
+    required: false
+    default: '/,/cart,/checkout'
+  fail-on-critical:
+    description: 'Exit with code 1 when overall status is CRITICAL.'
+    required: false
+    default: 'true'
+  timeout-ms:
+    description: 'Per-request HTTP timeout in milliseconds.'
+    required: false
+    default: '10000'
+outputs:
+  overall_status:
+    description: 'Overall diagnostic status (HEALTHY, DEGRADED, WARNING, or CRITICAL).'
+  critical_count:
+    description: 'Number of critical findings detected.'
+  high_count:
+    description: 'Number of high-severity findings detected.'
+  summary_json:
+    description: 'Compact JSON diagnostic summary payload.'
+runs:
+  using: 'node20'
+  main: 'src/action.mjs'

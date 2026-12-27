@@ -16,7 +16,9 @@ describe("Checkout Watch WordPress.org Companion Plugin MVP", () => {
     assert.match(php, /License:\s+GPLv2 or later/);
     assert.match(php, /if\s*\(\s*!\s*defined\(\s*'ABSPATH'\s*\)\s*\)\s*\{\s*exit;\s*\}/);
     assert.match(php, /current_user_can\(\s*'manage_options'\s*\)/);
-    assert.match(php, /check_admin_referer\(\s*'cwm_run_diagnostic'/);
+    assert.match(php, /check_admin_referer\(\s*'chkwm_run_diagnostic'/);
+    assert.match(php, /wp_safe_remote_get\(/);
+    assert.equal(/\bcwm_/.test(php), false, "Expected no legacy 3-letter cwm_ prefixes");
     assert.match(php, /esc_html\(/);
     assert.match(php, /esc_url\(/);
     assert.equal(/\b(eval|exec|shell_exec|passthru|system)\s*\(/.test(php), false);
@@ -27,6 +29,7 @@ describe("Checkout Watch WordPress.org Companion Plugin MVP", () => {
     assert.match(readme, /=== Checkout Watch Monitor ===/);
     assert.match(readme, /Stable tag:\s+0\.1\.0/);
     assert.match(readme, /License:\s+GPLv2 or later/);
+    assert.match(readme, /== External Services ==/);
     assert.match(readme, /== Changelog ==/);
     assert.equal(fs.existsSync(ZIP_PATH), true, "Expected packaged plugin zip to exist");
     assert.ok(fs.statSync(ZIP_PATH).size > 1000, "Expected non-empty zip archive");
