@@ -27,6 +27,7 @@ describe("Checkout Watch WordPress.org Companion Plugin MVP", () => {
   it("contains valid WordPress.org readme.txt and packaged zip archive", () => {
     const readme = fs.readFileSync(path.join(PLUGIN_DIR, "readme.txt"), "utf8");
     assert.match(readme, /=== Checkout Watch Monitor ===/);
+    assert.match(readme, /Tested up to:\s+7\.2/);
     assert.match(readme, /Stable tag:\s+0\.1\.0/);
     assert.match(readme, /License:\s+GPLv2 or later/);
     assert.match(readme, /== External Services ==/);
